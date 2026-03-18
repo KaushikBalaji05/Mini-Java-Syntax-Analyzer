@@ -1,73 +1,71 @@
-Mini Java Parser (Using PLY)
-==================================================
+# Mini Java Parser (Using PLY)
 
-Description
---------------------------------------------------
-This project implements a Mini Java Syntax Checker using PLY (Python Lex-Yacc) in Python.
-It validates user-entered Java-like code by checking its syntactic correctness for 5 major language constructs — without needing a compiler.
+## Description
 
-The parser can identify whether the given Java code is structurally valid and reports syntax or duplication errors accordingly.
+This project is a simple Mini Java syntax checker built using PLY (Python Lex-Yacc).
 
+It takes Java-like code as input and checks whether the syntax is valid.
+The goal is to understand how compilers work at a basic level, without actually compiling the code.
 
-Features
---------------------------------------------------
-The parser checks for five major constructs in Java syntax:
+---
 
-1) Enums
-   Checks declaration of enumerations like:
-   enum Color { RED, GREEN, BLUE }
+## Features
 
-2) Exception Handling
-   Verifies correct try–catch structure and ordering.
+The parser supports the following Java constructs:
 
-3) Method Overloading
-   Detects duplicate methods and allows valid overloaded methods.
+* **Enums**
+  Example: `enum Color { RED, GREEN, BLUE }`
 
-4) Lambda Expressions
-   Supports block-style lambdas (params) -> { statements }.
+* **Exception Handling**
+  Checks proper `try-catch` structure
 
-5) Generics
-   Recognizes generic class declarations with type parameters like <T>.
+* **Method Overloading**
+  Allows valid overloading and detects duplicate methods
 
+* **Lambda Expressions**
+  Supports expressions like `(a, b) -> { return a + b; }`
 
-Project Structure
---------------------------------------------------
+* **Generics**
+  Handles simple generic declarations like `<T>`
+
+---
+
+## Project Structure
+
+```
 MiniJava/
-├── lexer.py        # Defines tokens and lexical rules
-├── parser.py       # Grammar rules and parsing logic using PLY
-└── main.py         # Interactive CLI for user input and validation
+├── lexer.py      # Token definitions
+├── parser.py     # Grammar rules using PLY
+├── main.py       # Runs the program
+```
 
+---
 
-Requirements
---------------------------------------------------
+## Requirements
+
 Install PLY before running:
-    pip install ply
 
+```bash
+pip install ply
+```
 
-How It Works
---------------------------------------------------
-1) lexer.py
-   Defines all lexical tokens and Java keywords.
+---
 
-2) parser.py
-   Contains grammar rules for Mini Java, such as:
-       enum_decl : ENUM ID LBRACE id_list RBRACE
-       try_catch : TRY LBRACE stmt_list RBRACE CATCH LPAREN ID ID RPAREN LBRACE stmt_list RBRACE
-       lambda_expr : LPAREN param_list RPAREN ARROW LBRACE stmt_list RBRACE
-       generic_decl : PUBLIC CLASS ID generic_params LBRACE method_list RBRACE
-       generic_params : | LT ID GT
-   Also includes a method symbol table for overloading checks.
+## How It Works
 
-3) main.py
-   Provides an interactive interface for user input.
-   Accepts multiline MiniJava input, ends with 'END', and reports if valid.
+* `lexer.py` → breaks input into tokens
+* `parser.py` → applies grammar rules to check syntax
+* `main.py` → takes input and shows result
 
+You can enter multiple lines of code and end input with `END`.
 
-Example Runs
---------------------------------------------------
+---
 
-VALID INPUT:
---------------------------------------------------
+## Example
+
+### Valid Input
+
+```
 public class Box<T> {
     public int add(int a, int b) { return a + b; }
     public string add(string a, string b) { return a; }
@@ -82,45 +80,44 @@ try {
 }
 
 var sum = (int a, int b) -> { return a + b; };
---------------------------------------------------
+```
+
 Output:
-    ✅ Valid MiniJava construct
 
+```
+Valid MiniJava construct
+```
 
-DUPLICATE METHOD EXAMPLE:
---------------------------------------------------
+---
+
+### Duplicate Method Example
+
+```
 class MathOps {
     public int add(int a, int b) { return a + b; }
     public int add(int a, int b) { return a - b; }
 }
---------------------------------------------------
+```
+
 Output:
-    ❌ Duplicate method definition: add(int, int)
-    ✅ Valid MiniJava construct
 
+```
+Duplicate method definition: add(int, int)
+Valid MiniJava construct
+```
 
-Supported Mini Java Constructs
---------------------------------------------------
-| Construct          | Example                              | Supported |
-|--------------------|--------------------------------------|------------|
-| Enums              | enum Color { RED, GREEN }            | ✅ |
-| Try–Catch          | try { } catch (E e) { }              | ✅ |
-| Method Overloading | Two add() with different params       | ✅ |
-| Lambda Expressions | (a,b)->{return a+b;}                 | ✅ |
-| Generics           | class Box<T> {}                      | ✅ |
+---
 
+## What I Learned
 
-Key Learning Outcomes
---------------------------------------------------
-- Implementing lexical analysis and parsing using PLY.
-- Understanding context-free grammars and syntax validation.
-- Designing a mini compiler frontend for structural error detection.
-- Using symbol tables and grammar rules for semantic-like checks.
+* Basics of lexical analysis and parsing
+* How grammar rules are defined using PLY
+* How compilers check syntax before execution
+* Use of simple symbol tables for validation
 
+---
 
-Conclusion
---------------------------------------------------
-This Mini Java Parser demonstrates compiler design principles using Python.
-It focuses on syntactic validation for key Java constructs, mimicking how real compilers verify structure before semantic analysis or code generation.
+## Conclusion
 
-
+This project is a basic implementation of a compiler frontend.
+It focuses only on syntax checking, but gives a good idea of how real compilers process code.
